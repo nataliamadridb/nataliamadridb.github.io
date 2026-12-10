@@ -188,7 +188,7 @@ ul {
 
 /* --- 4. SIDEBAR (PERFIL) --- */
 .profile-sidebar {
-    width: 320px;
+    width: 355px;
     flex-shrink: 0;
 }
 
@@ -206,8 +206,8 @@ ul {
 }
 
 .profile-pic {
-    width: 280px;
-    height: 280px;
+    width: 310px;
+    height: 310px;
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 20px;
@@ -248,8 +248,8 @@ ul {
 
 .btn-download {
     font-size: 0.9rem;
-    color: var(--text-light);
-    border: 1px solid var(--border-color);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
     background-color: transparent;
     padding: 6px 16px;
     border-radius: 20px;
@@ -265,6 +265,19 @@ ul {
     border-color: var(--primary-color);
 }
 
+/* Solid blue variant, always filled (used on the Climate Workshop page) */
+.btn-download.btn-solid {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.btn-download.btn-solid:hover {
+    opacity: 0.85;
+}
+
 .social-icons {
     display: flex;
     justify-content: center;
@@ -273,12 +286,12 @@ ul {
 
 .social-icons a {
     font-size: 1.2rem;
-    color: var(--text-light);
+    color: var(--primary-color);
     transition: color 0.3s ease;
 }
 
 .social-icons a:hover {
-    color: var(--primary-color);
+    opacity: 0.7;
 }
 
 /* --- 5. CONTENIDO PRINCIPAL --- */
@@ -630,6 +643,10 @@ footer {
 
 /* Móviles (menos de 600px) */
 @media (max-width: 600px) {
+    .site-header {
+        height: auto;
+    }
+
     .header-inner {
         flex-direction: column;
         padding: 10px;
@@ -738,7 +755,7 @@ footer {
 }
 
 .paper-title {
-    font-weight: 400;
+    font-weight: 700;
 }
 
 .paper-links {
@@ -765,7 +782,7 @@ footer {
 }
 
 .research-section + .research-section{
-    margin-top:30px;
+    margin-top:28px;
 }
 
 /* --- NEWS SECTION --- */
@@ -831,4 +848,109 @@ footer {
     color: var(--text-light);
     line-height: 1.5;
     margin: 2px 0 6px 0;
+}
+
+
+/* --- TEACHING PAGE --- */
+.teach-level { font-size: 1.02rem; font-weight: 600; color: var(--text-color); margin: 22px 0 10px; }
+.teach-level:first-of-type { margin-top: 6px; }
+.teach-course { margin: 0 0 12px; }
+.teach-name { display: block; font-weight: 700; }
+.teach-meta { display: block; font-size: 0.9rem; color: var(--text-light); }
+.teach-note { font-size: 0.9rem; color: var(--text-light); margin-top: 6px; font-style: italic; }
+
+
+/* --- SPONSORS (Climate Workshop page) --- */
+.sponsor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+.sponsor-card {
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 150px;
+    text-align: center;
+}
+
+.sponsor-card img {
+    max-height: 72px;
+    max-width: 88%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.sponsor-caption {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: #555;
+    line-height: 1.55;
+}
+
+
+/* --- PRINT (whole site: compact type so lines wrap like on screen) --- */
+@media print {
+    html, body {
+        font-size: 12px !important;
+    }
+
+    .main-container {
+        max-width: 100% !important;
+        margin: 8px auto !important;
+        padding: 0 8px !important;
+        gap: 20px !important;
+    }
+
+    .content-area {
+        padding: 16px 20px !important;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+
+    .site-header {
+        position: static !important;
+        box-shadow: none !important;
+    }
+
+    .header-inner {
+        flex-direction: row !important;
+        padding: 6px 10px !important;
+    }
+
+    section, .about-section {
+        break-inside: avoid;
+    }
+}
+
+/* --- PRINT (Climate Workshop sponsors keep modest size on paper) --- */
+@media print {
+    .sponsor-strip {
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        padding: 8px !important;
+    }
+
+    .sponsor-strip img {
+        height: 26px !important;
+        max-height: 26px !important;
+        width: auto !important;
+    }
+
+    .sponsor-strip .sponsor-caption,
+    .sponsor-strip div[style*="font-size"] {
+        font-size: 0.5rem !important;
+        line-height: 1.3 !important;
+    }
 }
