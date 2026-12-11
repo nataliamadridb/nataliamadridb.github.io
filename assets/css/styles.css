@@ -1041,9 +1041,11 @@ body.home-bg.dark-mode .research-block { background: rgba(30, 30, 30, 0.6); }
 /* Teaching: selected student feedback (collapsible) */
 .feedback-box summary {
     cursor: pointer;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--text-color);
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #555555;
+    text-decoration: underline;
+    text-underline-offset: 4px;
     list-style: none;
 }
 .feedback-box summary::-webkit-details-marker { display: none; }
@@ -1056,3 +1058,9 @@ body.home-bg.dark-mode .research-block { background: rgba(30, 30, 30, 0.6); }
 }
 .fb-quote p { margin: 0 0 4px; font-size: 0.92rem; font-style: italic; color: var(--text-color); text-align: left; }
 .fb-quote cite { font-size: 0.82rem; font-style: normal; color: var(--text-light); }
+
+.btn-download.btn-blue { color: var(--primary-color); border-color: var(--primary-color); }
+.btn-download.btn-blue:hover { background-color: var(--primary-color); color: #fff; }
+
+.fb-toggle { cursor: pointer; font-family: inherit; }
+.feedback-content { margin: 4px 0 18px; padding: 4px 0 8px; border-bottom: 1px solid var(--border-color); }
