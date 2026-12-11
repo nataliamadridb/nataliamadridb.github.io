@@ -248,8 +248,8 @@ ul {
 
 .btn-download {
     font-size: 0.9rem;
-    color: var(--primary-color);
-    border: 1px solid var(--primary-color);
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
     background-color: transparent;
     padding: 6px 16px;
     border-radius: 20px;
@@ -954,3 +954,86 @@ footer {
         line-height: 1.3 !important;
     }
 }
+
+/* Home background (Torres del Paine) */
+body.home-bg {
+    background: linear-gradient(rgba(255,255,255,.65), rgba(255,255,255,.65)),
+                url("../images/torres_del_paine.jpg?v=3") center / cover no-repeat fixed;
+}
+body.home-bg.dark-mode {
+    background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+                url("../images/torres_del_paine.jpg?v=3") center / cover no-repeat fixed;
+}
+
+/* Home: research blocks */
+.home-research { margin-top: 40px; }
+.research-blocks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+.research-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 22px 12px;
+    border: 1px solid var(--border-color, #e5e5e5);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-color);
+    text-align: center;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.research-block:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, .15);
+}
+.rb-count { font-size: 2rem; font-weight: 700; color: var(--primary-color); line-height: 1; }
+.rb-label { font-size: .95rem; font-weight: 500; }
+@media (max-width: 600px) {
+    .research-blocks { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Semi-transparent cards over the photo background */
+body.home-bg .profile-card,
+body.home-bg .content-area {
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+body.home-bg .research-block { background: rgba(255, 255, 255, 0.6); }
+body.home-bg.dark-mode .profile-card,
+body.home-bg.dark-mode .content-area { background: rgba(30, 30, 30, 0.82); }
+body.home-bg.dark-mode .research-block { background: rgba(30, 30, 30, 0.6); }
+
+/* Teaching: course names same size as the dates */
+.news-list li > span:not(.news-date) { font-size: 0.9em; }
+
+.news-list a { color: var(--primary-color); }
+.news-list a:hover { text-decoration: underline; }
+.news-hl { color: var(--primary-color); }
+.news-list a.news-plain { color: inherit; text-decoration: none; }
+.news-list a.news-plain:hover { text-decoration: none; }
+
+/* Research page: subsections separated by gray lines */
+.research-section + .research-section {
+    border-top: 1px solid var(--border-color);
+    padding-top: 28px;
+    margin-top: 28px;
+}
+
+.research-section .section-title.small-title,
+.content-area h4.section-title.small-title { font-size: 1.02rem; }
+
+/* About me text a bit smaller */
+.about-section p { font-size: 0.94rem; }
+
+/* space between consecutive papers */
+.paper-entry + .paper-entry { margin-top: 22px; }
+
+/* Abstracts: same size as Events, dark gray */
+.abstract-box p { font-size: 0.9rem; color: var(--text-color); line-height: 1.6; }
+
