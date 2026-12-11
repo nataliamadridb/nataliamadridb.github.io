@@ -1037,3 +1037,22 @@ body.home-bg.dark-mode .research-block { background: rgba(30, 30, 30, 0.6); }
 /* Abstracts: same size as Events, dark gray */
 .abstract-box p { font-size: 0.9rem; color: var(--text-color); line-height: 1.6; }
 
+
+/* Teaching: selected student feedback (collapsible) */
+.feedback-box summary {
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    list-style: none;
+}
+.feedback-box summary::-webkit-details-marker { display: none; }
+.feedback-box summary::before { content: "\25B8"; display: inline-block; margin-right: 8px; color: var(--primary-color); transition: transform .2s; }
+.feedback-box[open] summary::before { transform: rotate(90deg); }
+.fb-quote {
+    margin: 10px 0 14px;
+    padding: 2px 0 2px 16px;
+    border-left: 3px solid var(--primary-color);
+}
+.fb-quote p { margin: 0 0 4px; font-size: 0.92rem; font-style: italic; color: var(--text-color); text-align: left; }
+.fb-quote cite { font-size: 0.82rem; font-style: normal; color: var(--text-light); }
