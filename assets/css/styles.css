@@ -1064,3 +1064,6 @@ body.home-bg.dark-mode .research-block { background: rgba(30, 30, 30, 0.6); }
 
 .fb-toggle { cursor: pointer; font-family: inherit; }
 .feedback-content { margin: 4px 0 18px; padding: 4px 0 8px; border-bottom: 1px solid var(--border-color); }
+
+.fb-chev { font-size: 0.75em; transition: transform .2s; }
+.fb-toggle[aria-expanded="true"] .fb-chev { transform: rotate(180deg); }
